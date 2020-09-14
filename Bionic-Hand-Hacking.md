@@ -9,3 +9,5 @@ I am someone is very interested in the growing list of networked devices in our 
 
 # Description
 The plan is attempt to hack the hand's built in Bluetooth functionality, used for changing modes and grip patterns. This would entail spying on and hijacking the Bluetooth communication between the users hand and phone, to try and send commands to the hand from another device. It would also include attempts to rewrite code on the hand to either mix up the modes or interfere with other functions, giving the user a different outcome then expected when they select a mode.
+
+## [[Project Outline]]
