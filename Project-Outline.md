@@ -1,3 +1,5 @@
+![Project Outline Map](https://github.com/Tetoronie/Capstone/blob/master/capstone-mind-map.png)
+
 # Bionic Hand Hacking
 ## Create safe testing environment
 * Keep other bluetooth devices away to prevent them from getting affected, and also keep other devices away to prevent unknown connections to hand
