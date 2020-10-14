@@ -10,4 +10,5 @@ I will start by creating a simple BGP network within Cisco Packet Tracer to fami
 [[BGP Outline]]
 
 ## Initial Packet Tracer Environment
-To start the project, I created a small packet tracer environment to brush up on BGP and network configuration, and also to start seeing BGP in action in an easy to understand network. The network consists of two separated local area networks, each with their own edge router. These networks are then connected together by 2 independent routers, for a total of 4 routers in between the local machines on each network. The routers use BGP and OSPF to automatically build their routes. 
+To start the project, I created a small packet tracer environment to brush up on BGP and network configuration, and also to start seeing BGP in action in an easy to understand network. The network consists of two separated local area networks, each with their own edge router. These networks are then connected together by 2 independent routers, for a total of 4 routers in between the local machines on each network. The routers use BGP and OSPF to automatically build their routes. The LAN systems are able to ping each other without issue.
+![](https://github.com/Tetoronie/Capstone/blob/master/CapstonePktEnv1.PNG)
