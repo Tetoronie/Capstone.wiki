@@ -13,9 +13,9 @@ The general settings of the VyOS template created.
 
 ## Kali
 Kali will be used for BGP packet crafting in this environment. It could be installed in a similar way to VyOS but the GNS3 appliance marketplace can also be used. This is a place that holds "appliances" for GNS3 which are essentially preconfigured templates for GNS3.
-Image1 here
+![](https://github.com/Tetoronie/Capstone/blob/master/CapstoneGNS3Image3.PNG)
 Under "file" select "import appliance". Everything will be configured until you come to the page which needs the image files for a specified version. Clicking on a version will give a download link if the image is not found to the page. In this case it brings to a download for the Kali ISO. Once you point it towards the ISO it will install and finish creating the template.
-Image2
+![](https://github.com/Tetoronie/Capstone/blob/master/CapstoneGNS3Image4.PNG)
 
 
 ## References
