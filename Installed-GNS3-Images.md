@@ -5,6 +5,7 @@ GNS3 requires OS images to be used for each virtual device within the environmen
 ## VyOS
 VyOS provides free up-to-date .iso files on their website. They also provide a guide to setup a VyOS template for GNS3.
 
-Navigate to the "Preferences" button under "Edit". VyOS is recommended to be installed under the "QEMU" emulator. Navigate to QEMU VMs and click new to create the new template. QEMU VMs are also best run on the GNS3 VM, select that.
+Navigate to the "Preferences" button under "Edit". VyOS is recommended to be installed under the "QEMU" emulator. Navigate to QEMU VMs and click new to create the new template. QEMU VMs are also best run on the GNS3 VM, select that. The memory can also be upped to 512 MB. Next add the .iso file and follow through with the rest of the options, setting them to your needs.
+
 
 [Source](https://docs.vyos.io/en/crux/appendix/vyos-on-gns3.html)
