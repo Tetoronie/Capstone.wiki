@@ -3,5 +3,8 @@
 GNS3 requires OS images to be used for each virtual device within the environment. This is unlike Cisco Packet Tracer, where the OS and devices are simulated. Templates can be created that is essentially a pre-configured virtual machine that can then be used repeatedly.
 
 ## VyOS
+VyOS provides free up-to-date .iso files on their website. They also provide a guide to setup a VyOS template for GNS3.
+
+Navigate to the "Preferences" button under "Edit". VyOS is recommended to be installed under the "QEMU" emulator. Navigate to QEMU VMs and click new to create the new template. QEMU VMs are also best run on the GNS3 VM, select that.
 
 [Source](https://docs.vyos.io/en/crux/appendix/vyos-on-gns3.html)
