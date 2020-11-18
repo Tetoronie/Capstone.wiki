@@ -16,4 +16,4 @@ In packet tracer, I used cisco routers to connect the environment, but for GNS3 
 
 # Environment
 ![](https://github.com/Tetoronie/Capstone/blob/master/GNS3Environmentv1.PNG)
-Stage 1 of the environment setup in GNS3. All routers use the VyOS operating system and are configured to use BGP for routing. They have no static routes. One of the obstacles with using VyOS was figuring out how to configure the networks to advertise. VyOS calls these address families, where the networks are set under the family for each AS the controls them.
+Stage 1 of the environment setup in GNS3. All routers use the VyOS operating system and are configured to use BGP for routing. They have no static routes. One of the obstacles with using VyOS was figuring out how to configure the networks to advertise. VyOS calls these address families, where the networks are set under the family for each AS the controls them. A Kali VM will be added to this environment in the future, and possibly a more complex network with more paths.
