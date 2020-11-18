@@ -12,3 +12,7 @@ The second project will include moving the simulated network from Packet Tracer 
 *  [[Installed GNS3 Images]]
 ## GNS3 Environment
 In packet tracer, I used cisco routers to connect the environment, but for GNS3 a image or .iso file is required for the router as they are being run virtually, not simulated. Cisco router images can be difficult to obtain and are not entirely legal or supported in GNS3. Therefore I have opted to use VyOS routers in this environment. VyOS is open-source and supported by GNS3 making it a better choice. VyOS is not as popular as Juniper and Cisco routers so this may prevent some of this work from being applied to the real world.
+
+
+# Environment
+![](https://github.com/Tetoronie/Capstone/blob/master/GNS3Environmentv1.PNG)
