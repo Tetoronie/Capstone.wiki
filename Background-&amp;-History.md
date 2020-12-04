@@ -11,3 +11,4 @@ Exterior gateway protocols are designed to exchange routing information among ro
 * [RFC 1105 - BGPv1](https://tools.ietf.org/html/rfc1105)
 * [RFC 4271 - BPV4](https://tools.ietf.org/html/rfc4271)
 * [Understanding Autonomous Systems](https://www.cs.rutgers.edu/~pxk/352/notes/autonomous_systems.html)
+# [History of BGP](https://medium.com/@datapath_io/the-history-of-border-gateway-protocol-a212b7ee6208)
