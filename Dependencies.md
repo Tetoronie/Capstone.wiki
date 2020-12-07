@@ -1,3 +1,4 @@
 ## Dependencies
-* Cisco or Juniper Router images
-* * Price: ?
+| Dependencies | Price |
+|--------------|-------|
+|Cisco Router Images| ? |
