@@ -1,4 +1,4 @@
 ## Dependencies
 | Dependencies | Price |
 |--------------|-------|
-|Cisco Router Images| ? |
+|Cisco Router Images| N/A |
