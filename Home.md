@@ -11,5 +11,4 @@ Welcome to the Capstone wiki!
 * * [[Background and History]]
 * * [[Implementation]]
 * * [[Dependencies]]
-* [Bionic Hand Hacking](https://github.com/Tetoronie/Capstone/wiki/Bionic-Hand-Hacking)
 * [[References]]
