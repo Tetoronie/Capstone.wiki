@@ -8,7 +8,7 @@
 * Attempt same attacks and exploits from sprint 1
 * Alter attack methods if needed
 ## Sprint 3
-* Migrate BGP routers to Cisco or Juniper Images
+* Migrate BGP routers to Cisco
 * Attempt attack methods on unsecured cisco routers
 ## Sprint 4
 * Implement security features on routers
