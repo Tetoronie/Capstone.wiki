@@ -12,4 +12,5 @@ Welcome to the Capstone wiki!
 * * [[Background, Significance, Constraints and Implications]]  
 * * [[Implementation]]
 * * [[Dependencies]]
+* * [[Weekly Reflections]]
 * [[References]]
