@@ -9,7 +9,7 @@ Develop some BGP attack methods and gain a greater understanding of how they wor
 * Sprint update Meeting: 2/11/2021 12:45-1pm
 * Sprint 1 Reporting Meeting: 2/25/2020 12:45-1pm
 # Documentation
-Before starting with the main goals of this sprint I introduced a task to further build out my network, adding more routers. This requires the repeative creation of BGP configuration on a handful of new routers with more interfaces.
+Before starting with the main goals of this sprint I introduced a task to further build out my network, adding more routers. This requires the repeative creation of BGP configuration on a handful of new routers with more interfaces. Below is the configuration used for one of the routers, which is then modified for each other router, using their own networks and interfaces.
 ```
 bgp 1000 {
      address-family {
