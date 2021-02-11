@@ -46,5 +46,9 @@ bgp 1000 {
  }
 
 ```
-To get a greater understanding of BGP at the packet level, I reset the bgp tables on a router and watched a packet capture to see what was happening. In Vyos, BGP tables can be cleared with _reset ip bgp all_
+To get a greater understanding of BGP at the packet level, I reset the bgp tables on a router and watched a packet capture to see what was happening. In Vyos, BGP tables can be cleared with _reset ip bgp all_. As the reset happens, a NOTIFICATION packet is sent to the peer, used to alert the peer of an error. In this case the error number is 6(cease), which terminates the connection. They then reconnect and become peers again after trading OPEN packets a few times. At this point, they can advertise their routes again using the UPDATE packets. In my capture, the reset router first sends out its UPDATE messages, then accepts the UPDATE messages of its peers. These UPDATE message contain the routes and networks that the peer knows. Each UPDATE message comes with generally 3 Path_Attributes: Origin, AS_Path, and Next-Hop. Origin defines where the path originated from, with values of IGP, EGP, or INCOMPLETE. AS_Path provides a specific path to another AS, by using the AS numbers(ASN) to that AS. Next-Hop specifies the IP address to go to next to follow that path. Occasionly, there is the field MULTI_EXIT_DISC. This is sometimes used to discrimate between multiple exits or valid routes. 
+
+After the peers finish the UPDATE messages, it returns to normal operation, sending the occasion KEEPALIVE message.
+
+In the next stages with packet crafting, it would seem a good idea to target NOTIFICATION messages, passing error code 6 to terminate the connection, or another error code if applicable. We can also target the UPDATE messages, putting fake/malicious routes into the AS_PATH field and NEXT-HOP field.
 # Progress and review
