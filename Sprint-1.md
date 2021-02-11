@@ -46,4 +46,5 @@ bgp 1000 {
  }
 
 ```
+To get a greater understanding of BGP at the packet level, I reset the bgp tables on a router and watched a packet capture to see what was happening. In Vyos, BGP tables can be cleared with _reset ip bgp all_
 # Progress and review
