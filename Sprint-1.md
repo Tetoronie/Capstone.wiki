@@ -37,6 +37,13 @@ bgp 1000 {
      neighbor 192.168.4.2 {
          remote-as 1111
      }
+     neighbor 192.168.9.2 {
+         remote-as 1003
+     }
+     neighbor 192.168.11.2 {
+         remote-as 1004
+     }
+ }
 
 ```
 # Progress and review
