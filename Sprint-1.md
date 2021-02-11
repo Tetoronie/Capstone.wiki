@@ -11,5 +11,32 @@ Develop some BGP attack methods and gain a greater understanding of how they wor
 # Documentation
 Before starting with the main goals of this sprint I introduced a task to further build out my network, adding more routers. This requires the repeative creation of BGP configuration on a handful of new routers with more interfaces.
 ```
+bgp 1000 {
+     address-family {
+         ipv4-unicast {
+             network 192.168.1.0/30 {
+             }
+             network 192.168.2.0/30 {
+             }
+             network 192.168.4.0/30 {
+             }
+             network 192.168.9.0/30 {
+             }
+             network 192.168.11.0/30 {
+             }
+         }
+     }
+     neighbor 192.168.1.2 {
+         remote-as 1002
+         update-source 192.168.1.1
+     }
+     neighbor 192.168.2.2 {
+         remote-as 1050
+         update-source 192.168.2.1
+     }
+     neighbor 192.168.4.2 {
+         remote-as 1111
+     }
 
+```
 # Progress and review
