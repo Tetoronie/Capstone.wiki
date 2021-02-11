@@ -51,4 +51,6 @@ To get a greater understanding of BGP at the packet level, I reset the bgp table
 After the peers finish the UPDATE messages, it returns to normal operation, sending the occasion KEEPALIVE message.
 
 In the next stages with packet crafting, it would seem a good idea to target NOTIFICATION messages, passing error code 6 to terminate the connection, or another error code if applicable. We can also target the UPDATE messages, putting fake/malicious routes into the AS_PATH field and NEXT-HOP field.
+
+Another thing to note is that BGP uses TCP port 179 by default.
 # Progress and review
