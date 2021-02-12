@@ -1,4 +1,5 @@
 ## Week 2- February 1
 This week I added more BGP routers between the two virtual networks to simulate a more realistic and dynamic environment. I also reviewed my design implementation plan and my goals and deadlines.
 ## Week 3- February 8
+After noticing some slight misconfigurations with some of the routers, I fixed those. I imported a Kali VM into the GNS3 environment and began exploring the tools that I could use for packet crafting. I will likely use Scapy, a packet crafting tool based in python. I also ran captures on the networks to see how BGP was communicating and for targets in the packets. More documentation in the Sprint 1 page. I reviewed what I saw with the BGP RFC to get a greater understanding of the protocol. I also did some simple false route advertisement attacks. More attack variations need to be done and documented.
 ## Week 4- February 15
