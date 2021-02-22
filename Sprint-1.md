@@ -56,6 +56,8 @@ Another thing to note is that BGP uses TCP port 179 by default.
 # Progress and review
 
 ## Resources
-[Blind Data Attacks](https://www.hsdl.org/?view&did=825409)
-[Scapy Docs](https://scapy.readthedocs.io/en/latest/usage.html#starting-scapy)
-[BGP RFC](https://tools.ietf.org/html/rfc4271#section-4.2)
+* [Blind Data Attacks](https://www.hsdl.org/?view&did=825409)
+
+* [Scapy Docs](https://scapy.readthedocs.io/en/latest/usage.html#starting-scapy)
+
+* [BGP RFC](https://tools.ietf.org/html/rfc4271#section-4.2)
