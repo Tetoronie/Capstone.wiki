@@ -53,6 +53,15 @@ After the peers finish the UPDATE messages, it returns to normal operation, send
 In the next stages with packet crafting, it would seem a good idea to target NOTIFICATION messages, passing error code 6 to terminate the connection, or another error code if applicable. We can also target the UPDATE messages, putting fake/malicious routes into the AS_PATH field and NEXT-HOP field.
 
 Another thing to note is that BGP uses TCP port 179 by default.
+
+## Packet Crafting
+Kali comes with the python tool Scapy which allows for modular packet crafting. It comes with and supports many different protocols with plenty of community support. We only need the BGP module for this. 
+
+Creating a packet for scapy requires that you create the needed layers of the packet. First the IP layer is crafted where you must supply a destination address and protocol. It will autofill in other options if you leave them blank, but you may set those as well. Next the TCP layer is created where you specify source and destination port, as well as sequence and acknowledgment numbers, and any other flags. The last layer we need is the BGP layer. However because of how BGP works we have to create two layers, the BGPHeader and then the BGPMessage. The header's main purpose is to specify the 'type' of the next layer, which can be a UPDATE, NOTIFICATION, KEEPALIVE, etc. With the header crafted, the body can then be crafted whether that is a an UPDATE message or NOTIFICATION message, which then need to be crafted according to their standards outlined in the RFC.
+
+
+
+
 # Progress and review
 
 ## Resources
