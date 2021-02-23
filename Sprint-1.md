@@ -54,6 +54,9 @@ In the next stages with packet crafting, it would seem a good idea to target NOT
 
 Another thing to note is that BGP uses TCP port 179 by default.
 
+## Advertising False Routes
+With direct access to a router, we could just simply create another route to advertise that does not actually exist on that network. This is known as a false route. On the attacker router, I advertise the entire network `172.16.0.0/16`. The router than propagates this route to its neighbors, and some neighbors will chose the false route as the new preferred route as it is closer than the legitimate route.
+
 ## Packet Crafting
 Kali comes with the python tool Scapy which allows for modular packet crafting. It comes with and supports many different protocols with plenty of community support. We only need the BGP module for this. 
 
@@ -62,6 +65,10 @@ Creating a packet for scapy requires that you create the needed layers of the pa
 For details on the created packets, go [here](https://github.com/Tetoronie/Capstone/tree/master/Sprint1).
 
 For the attack to work, the victim has to be tricked into thinking that it is legitimate and sent within its session with its peer. This means that the sequence and acknowledgment numbers need to be known and also the source port. This project assumes these values can be found simply. Theses values are obtained by watching the communication between the two hosts to predict the next sequence and acknowledgment number and also see the source port being used.
+
+However the issue I run into is the victim denies the connection with a TCP RST.
+
+
 
 # Progress and review
 
