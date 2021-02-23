@@ -57,6 +57,8 @@ Another thing to note is that BGP uses TCP port 179 by default.
 ## Advertising False Routes
 With direct access to a router, we could just simply create another route to advertise that does not actually exist on that network. This is known as a false route. On the attacker router, I advertise the entire network `172.16.0.0/16`. The router than propagates this route to its neighbors, and some neighbors will chose the false route as the new preferred route as it is closer than the legitimate route.
 
+Here is a video demonstration of this false route attack:
+[![Video Demonstration](http://img.youtube.com/vi/TXTPJmPZT3E/0.jpg)](http://www.youtube.com/watch?v=TXTPJmPZT3E)
 ## Packet Crafting
 Kali comes with the python tool Scapy which allows for modular packet crafting. It comes with and supports many different protocols with plenty of community support. We only need the BGP module for this. 
 
