@@ -60,6 +60,7 @@ Kali comes with the python tool Scapy which allows for modular packet crafting. 
 Creating a packet for scapy requires that you create the needed layers of the packet. First the IP layer is crafted where you must supply a destination address and protocol. It will autofill in other options if you leave them blank, but you may set those as well. Next the TCP layer is created where you specify source and destination port, as well as sequence and acknowledgment numbers, and any other flags. The last layer we need is the BGP layer. However because of how BGP works we have to create two layers, the BGPHeader and then the BGPMessage. The header's main purpose is to specify the 'type' of the next layer, which can be a UPDATE, NOTIFICATION, KEEPALIVE, etc. With the header crafted, the body can then be crafted whether that is a an UPDATE message or NOTIFICATION message, which then need to be crafted according to their standards outlined in the RFC.
 
 
+In this example packet, I am targeting the VyOS-2 Router(192.168.4.1) and using the source of VyOS-5(192.168.4.2) to try and trick the target. The BGP header type is '3' to indicate that this is a NOTIFICATION message. In the NOTIFICATION message, I pass the 'error code' of 6 which represents 'cease', telling the router to terminate its currently peer session. The 'error subcode' is set to 4 to represent "administratively reset"
 
 
 # Progress and review
