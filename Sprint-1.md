@@ -1,6 +1,6 @@
 # Sprint 1
-**Goal:**
-Develop some BGP attack methods and gain a greater understanding of how they work. This will give a good information on how to proceed with the project and how to alter things if needed.
+**Deliverable Statement:**
+Develop some BGP attack methods with both packet crafting and false BGP routes and gain a greater understanding of how they work. This will give a good information on how to proceed with the project and how to alter things if needed.
 
 ### Tasks:
 * Create False BGP Routes
@@ -67,6 +67,7 @@ Here is a video demonstration of this false route attack:
 
 [![Video Demonstration 2](http://img.youtube.com/vi/f5BAMcZtsYY/0.jpg)](http://www.youtube.com/watch?v=f5BAMcZtsYY)
 
+Doing this attack is easy enough if you have access to a BGP router, but that's not often possible. Packet crafting can be done to have similar affects.
 
 ## Packet Crafting
 Kali comes with the python tool Scapy which allows for modular packet crafting. It comes with and supports many different protocols with plenty of community support. We only need the BGP module for this. 
