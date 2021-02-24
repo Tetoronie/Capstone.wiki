@@ -58,11 +58,20 @@ Another thing to note is that BGP uses TCP port 179 by default.
 With direct access to a router, we could just simply create another route to advertise that does not actually exist on that network. This is known as a false route. On the attacker router, I advertise the entire network `172.16.0.0/16`. The router than propagates this route to its neighbors, and some neighbors will chose the false route as the new preferred route as it is closer than the legitimate route.
 
 Here is a video demonstration of this false route attack:
-[![Video Demonstration](http://img.youtube.com/vi/TXTPJmPZT3E/0.jpg)](http://www.youtube.com/watch?v=TXTPJmPZT3E)
+
+[![Video Demonstration 1](http://img.youtube.com/vi/TXTPJmPZT3E/0.jpg)](http://www.youtube.com/watch?v=TXTPJmPZT3E)
+
+When there is a larger network being advertised, say 255.255.0.0 size network, a more specific route could be advertised by the attacker within that range. With the legitimate network advertising `172.16.0.0/16`, the attacker could advertise `172.16.10.0/24` to effectively carve a chunk out of that network and send all traffic that falls within that smaller chunk to the attacker. BGP will always choose the more specific route whether the legitimate route is shorter or not
+
+Here is a video demonstration of this false route attack:
+
+[![Video Demonstration 2](http://img.youtube.com/vi/f5BAMcZtsYY/0.jpg)](http://www.youtube.com/watch?v=f5BAMcZtsYY)
+
+
 ## Packet Crafting
 Kali comes with the python tool Scapy which allows for modular packet crafting. It comes with and supports many different protocols with plenty of community support. We only need the BGP module for this. 
 
-Creating a packet for scapy requires that you create the needed layers of the packet. First the IP layer is crafted where you must supply a destination address and protocol. It will autofill in other options if you leave them blank, but you may set those as well. Next the TCP layer is created where you specify source and destination port, as well as sequence and acknowledgment numbers, and any other flags. The last layer we need is the BGP layer. However because of how BGP works we have to create two layers, the BGPHeader and then the BGPMessage. The header's main purpose is to specify the 'type' of the next layer, which can be a UPDATE, NOTIFICATION, KEEPALIVE, etc. With the header crafted, the body can then be crafted whether that is a an UPDATE message or NOTIFICATION message, which then need to be crafted according to their standards outlined in the RFC.
+Creating a packet for scapy requires that you create the needed layers of the packet. First the IP layer is crafted where you must supply a destination address and protocol. It will autofill in other options if you leave them blank, but you may set those as well. Next the TCP layer is created where you specify source and destination port, as well as sequence and acknowledgment numbers, and any other flags. The last layer we need is the BGP layer. However because of how BGP works we have to create two layers, the BGP Header and then the BGP Message. The header's main purpose is to specify the 'type' of the next layer, which can be a UPDATE, NOTIFICATION, KEEPALIVE, etc. With the header crafted, the body can then be crafted whether that is a an UPDATE message or NOTIFICATION message, which then need to be crafted according to their standards outlined in the RFC.
 
 For details on the created packets, go [here](https://github.com/Tetoronie/Capstone/tree/master/Sprint1).
 
