@@ -2,12 +2,11 @@
 **Deliverable Statement:**
 Develop some BGP attack methods with both packet crafting and false BGP routes and gain a greater understanding of how they work. This will give a good information on how to proceed with the project and how to alter things if needed.
 
-### Tasks:
+### Objectives:
 * Create False BGP Routes
 * Reroute traffic using BGP
-* Attempt malicious BGP packet crafting
-* Sprint update Meeting: 2/11/2021 12:45-1pm
-* Sprint 1 Reporting Meeting: 2/25/2020 12:45-1pm
+* Craft packets that can be used to exploit BGP
+
 # Documentation
 Before starting with the main goals of this sprint I introduced a task to further build out my network, adding more routers. This requires the repeative creation of BGP configuration on a handful of new routers with more interfaces. Below is the configuration used for one of the routers, which is then modified for each other router, using their own networks and interfaces.
 ```
@@ -83,6 +82,12 @@ However the issue I run into is the victim denies the connection with a TCP RST.
 
 
 # Progress and review
+
+During this sprint I learned a lot about how BGP works at the packet level by reading RFC 4217, and also by watching the connections between the routers to see the normal communication over the network. I saw how neighbors send KEEPALIVE packets to each other every 30 seconds, and also how they create a peering session and update each other with new routes.
+
+Altering and advertising false routes on a router was successful and had the intended outcomes. Traffic would be routed to the rogue router advertising the false routes instead of the legitimate router, if it was closer.
+
+During this sprint I also made good progress with understanding how to use the Scapy tool for packet crafting. I was able to create two BGP packets, one NOTIFICATION message designed to terminate a peering session, and a UPDATE message designed to insert a false route into the BGP routing table of the target. These packets are recognized as valid BGP packets and are formed correctly, however the victim does not accept them and responds with a TCP RST, killing the connection before the packet is accepted. I have tried mimicking the ports, sequence and acknowledgement numbers and the source mac address to trick the target, but it did not work. More research and work will need to be done to discover a way around this.
 
 ## Resources
 * [Blind Data Attacks](https://www.hsdl.org/?view&did=825409)
