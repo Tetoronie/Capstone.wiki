@@ -1,4 +1,9 @@
 # Sprint 2
+### Objectives:
+* Setup RPKI certificate authority using Krill
+* Setup RPKI validator/servers to relay RPKI data to routers
+* Configure Route Origin Validation on BGP routers
+* Perform BGP attacks against secured routers
 # Documentation
 # Progress and review
 # Resources
