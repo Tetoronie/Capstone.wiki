@@ -20,6 +20,7 @@ deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ focal main
 ```
 
 Add the repository signing key to your trusted keys:
+
 `sudo wget -qO- https://packages.nlnetlabs.nl/aptkey.asc | sudo apt-key add -`
 
 Install krill:
