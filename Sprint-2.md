@@ -27,9 +27,36 @@ Add the repository signing key to your trusted keys:
 Install krill:
 `sudo apt install krill`
 
+Modify /etc/krill.conf and add/uncomment/modify the lines:
+```
+service_uri = "https://_____:3000/"
+repo_enabled = True
+rsync_base = "rsync://repo.chris.com/repo/"
+rrdp_service_uri = "https://repo.chris.com/rrdp/"
+auth_token = "PASSWORD"
+```
+
+rsync config
+
+Edit /etc/rsyncd.conf:
+```
+uid = nobody
+gid = nogroup
+max connection = 50
+socket options = SO_KEEPALIVE
+
+[repo]
+path = /var/lib/krill/data/repo/rsync/current/
+comment = RPKI Repository
+read only = yes
+```
+
+
 
 Need a webserver with a valid TLS certificate. I used nginx
 `sudo apt install nginx`
+
+
 
 ## Create an HTTPS Certificate
 
