@@ -95,3 +95,6 @@ Now sign the keys and create a certificate:
 # Progress and review
 # Resources
 * https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies/#add-a-virtual-machine-to-vmware-workstation-local-server
+* https://rpki.readthedocs.io/en/latest/krill/publication-server.html
+* https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-in-ubuntu-18-04
+* http://nginx.org/en/docs/http/configuring_https_servers.html
