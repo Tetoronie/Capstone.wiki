@@ -57,6 +57,7 @@ DNS.1 = repo.chris.com
 ```
 
 Now sign the keys and create a certificate:
+
 `openssl x509 -req -in repo.chris.com.csr -CA CA.pem -CAkey CA.key -CAcreateserial -out repo.chris.com.crt -sha256 -extfile repo.chris.com.ext`
 
 
