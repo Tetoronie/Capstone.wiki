@@ -9,9 +9,7 @@
 ## Install Krill RPKI CA
 This setup uses ubuntu 20.04 focal.
 
-```
-sudo apt update
-```
+
 Add the package to your sources file, located at **/etc/apt/sources.list**. Append the appropriate package based on your OS to the bottom of the file. Ubuntu focal main is used in this setup
 ```
 deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ stretch main
@@ -25,7 +23,10 @@ Add the repository signing key to your trusted keys:
 `sudo wget -qO- https://packages.nlnetlabs.nl/aptkey.asc | sudo apt-key add -`
 
 Install krill:
-`sudo apt install krill`
+```
+sudo apt update
+sudo apt install krill
+```
 
 Modify /etc/krill.conf and add/uncomment/modify the lines:
 ```
