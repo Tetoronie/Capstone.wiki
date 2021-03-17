@@ -5,6 +5,62 @@
 * Configure Route Origin Validation on BGP routers
 * Perform BGP attacks against secured routers
 # Documentation
+
+## Install Krill RPKI CA
+This setup uses ubuntu 20.04 focal.
+
+```
+sudo apt update
+```
+Add the package to your sources file, located at **/etc/apt/sources.list**. Append the appropriate package based on your OS to the bottom of the file. Ubuntu focal main is used in this setup
+```
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ stretch main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ buster main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ xenial main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ bionic main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ focal main
+```
+
+Add the repository signing key to your trusted keys:
+`sudo wget -qO- https://packages.nlnetlabs.nl/aptkey.asc | sudo apt-key add -`
+
+Install krill:
+`sudo apt install krill`
+
+
+Need a webserver with a valid TLS certificate. I used nginx
+`sudo apt install nginx`
+
+## Create an HTTPS Certificate
+
+**Create CA keys:**
+```
+openssl genrsa -des3 -out CA.key 2048
+openssl req -x509 -new -nodes -key CA.key -sha256 -out CA.pem
+```
+
+**Create and sign keys for Krill:**
+```
+openssl genrsa -out repo.chris.com.key 2048
+openssl req -new -key repo.chris.com.key -out repo.chris.com.csr
+```
+Create a config file named repo.chris.com.ext, write this into the file:
+
+```
+authorityKeyIdentifier=keyid,issuer
+basicConstraints=CA:FALSE
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = repo.chris.com
+```
+
+Now sign the keys and create a certificate:
+`openssl x509 -req -in repo.chris.com.csr -CA CA.pem -CAkey CA.key -CAcreateserial -out repo.chris.com.crt -sha256 -extfile repo.chris.com.ext`
+
+
+
 # Progress and review
 # Resources
 * https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies/#add-a-virtual-machine-to-vmware-workstation-local-server
