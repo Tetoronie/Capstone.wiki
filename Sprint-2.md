@@ -98,3 +98,4 @@ Now sign the keys and create a certificate:
 * https://rpki.readthedocs.io/en/latest/krill/publication-server.html
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-in-ubuntu-18-04
 * http://nginx.org/en/docs/http/configuring_https_servers.html
+* https://nsrc.org/workshops/2019/mnnog1/riso/agenda.html
