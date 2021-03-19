@@ -90,7 +90,14 @@ Now sign the keys and create a certificate:
 
 `openssl x509 -req -in repo.chris.com.csr -CA CA.pem -CAkey CA.key -CAcreateserial -out repo.chris.com.crt -sha256 -extfile repo.chris.com.ext`
 
+**DNS**
+Cus krill is a b*tch we need to setup some DNS. I will use the KRILL CA as a DNS server to keep VMs down.
 
+```
+Sudo apt install bind9 dnsutils
+```
+
+* Just follow [This](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-private-network-dns-server-on-ubuntu-18-04) for god sakes
 
 # Progress and review
 # Resources
