@@ -4,7 +4,43 @@
 * Setup RPKI validator/servers to relay RPKI data to routers
 * Configure Route Origin Validation on BGP routers
 * Perform BGP attacks against secured routers
+
 # Documentation
+## Install Routinator
+Routinator is a free, open-source RPKI Relay or RPKI server. RPKI servers are used to validate the RPKI data, which includes routes origin authorizations, routes, certificates, etc. This validates that this data is legit and that received BGP advertisements and routes have a proper authorization. This data is then fed back to the BGP routers it is connected to, so the router knows where to send traffic to the correct location.
+
+### Install with Ubuntu
+Add the package to your sources file, located at **/etc/apt/sources.list**. Append the appropriate package based on your OS to the bottom of the file. **Ubuntu focal main** is used in this setup
+```
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ stretch main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ buster main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ xenial main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ bionic main
+deb [arch=amd64] https://packages.nlnetlabs.nl/linux/ubuntu/ focal main
+```
+
+Run the following commands to install Routinator:
+```
+sudo apt update
+sudo apt install gnupg2
+sudo wget -qO- https://packages.nlnetlabs.nl/aptkey.asc | sudo apt-key add -
+sudo apt install routinator
+```
+
+Initialize Routinator:
+```
+sudo routinator-init --accept-arin-rpa
+sudo systemctl enable --now routinator
+```
+Routinator needs a C toolchain for some of its libraries. It also requires rust, however rust is already included in our version of Ubuntu.
+Install dependencies:
+```
+C Toolchain: sudo apt install build-essential
+
+# Not needed if rust 1.42 or greater is already installed
+Install Rustup: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup update
+```
 
 ## Install Krill RPKI CA
 This setup uses ubuntu 20.04 focal.
