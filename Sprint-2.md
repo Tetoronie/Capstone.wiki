@@ -56,7 +56,17 @@ save
 ```
 The default port used by Routinator is '3823' but this can be changed through configs.
 
-
+With the RPKI Validator, routes will be marked 'valid', 'invalid', or 'notfound'. We want valid routes to be accepted and we can still accept the 'notfound' routes as they are likely non-malicious routes that have not adopted RPKI.
+```
+set policy route-map ROUTES-IN rule 10 action 'permit'
+set policy route-map ROUTES-IN rule 10 match rpki 'valid'
+set policy route-map ROUTES-IN rule 10 set local-preference '300'
+set policy route-map ROUTES-IN rule 20 action 'permit'
+set policy route-map ROUTES-IN rule 20 match rpki 'notfound'
+set policy route-map ROUTES-IN rule 20 set local-preference '125'
+set policy route-map ROUTES-IN rule 30 action 'deny'
+set policy route-map ROUTES-IN rule 30 match rpki 'invalid'
+```
 
 ## Install Krill RPKI CA
 This setup uses ubuntu 20.04 focal.
