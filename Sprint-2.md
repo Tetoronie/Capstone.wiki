@@ -41,6 +41,22 @@ C Toolchain: sudo apt install build-essential
 Install Rustup: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 rustup update
 ```
+To test Routinator, run the following command. This will connect to the RPKI trust anchors and download the contents of the RPKI repositories to your machine. 
+```
+routinator --vv vrps
+```
+With Routinator running and the RPKI data downloaded, we can connect a VyOS router to it:
+
+```
+Configure
+set protocol rpki cache <address> port 3323
+set protocol rpki cache <address> address <address>
+commit
+save
+```
+The default port used by Routinator is '3823' but this can be changed through configs.
+
+
 
 ## Install Krill RPKI CA
 This setup uses ubuntu 20.04 focal.
@@ -136,6 +152,9 @@ Sudo apt install bind9 dnsutils
 * Just follow [This](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-private-network-dns-server-on-ubuntu-18-04) for god sakes
 
 # Progress and review
+After trying many different options and configurations, I have been unable to figure out how to create a local RPKI repository, publisher and CA that works in my lab environment. At this point I am not sure how doable it is, as RPKI is meant to be a public service where the repository of all the authorized zones are stored by the regions internet registry, and is read by validators around the internet. There is not much support or documentation for hosting this kind of infrastructure and system yourself.
+However, I did learn a lot of how the RPKI is setup and how it should look and work when correctly configured. I was able to install "Routinator" by NLNetlabs on an ubuntu server to see how it works and understand its process. This would then be connected to a router, which would be configured to point to the validator for RPKI data. If you need to create your own RPKI CA for handing out authorizations to your own networks that can be done with "Krill" by NLNetlabs. This is more commonly done by ISPs where you can use their RPKI CA's to authorize your BGP prefix, which are then pushed up to the internet registry repositories. 
+
 # Resources
 * https://docs.gns3.com/docs/emulators/adding-vmware-vms-to-gns3-topologies/#add-a-virtual-machine-to-vmware-workstation-local-server
 * https://rpki.readthedocs.io/en/latest/krill/publication-server.html
