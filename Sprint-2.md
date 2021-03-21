@@ -71,7 +71,6 @@ set policy route-map ROUTES-IN rule 30 match rpki 'invalid'
 ## Install Krill RPKI CA
 This setup uses ubuntu 20.04 focal.
 
-
 Add the package to your sources file, located at **/etc/apt/sources.list**. Append the appropriate package based on your OS to the bottom of the file. Ubuntu focal main is used in this setup
 ```
 deb [arch=amd64] https://packages.nlnetlabs.nl/linux/debian/ stretch main
@@ -117,7 +116,6 @@ read only = yes
 ```
 
 
-
 Need a webserver with a valid TLS certificate. I used nginx
 `sudo apt install nginx`
 
@@ -152,14 +150,13 @@ Now sign the keys and create a certificate:
 
 `openssl x509 -req -in repo.chris.com.csr -CA CA.pem -CAkey CA.key -CAcreateserial -out repo.chris.com.crt -sha256 -extfile repo.chris.com.ext`
 
-**DNS**
-Cus krill is a b*tch we need to setup some DNS. I will use the KRILL CA as a DNS server to keep VMs down.
 
-```
-Sudo apt install bind9 dnsutils
-```
+## DNS
+Krill can get upset without DNS so we should set up DNS to use instead of IP addresses. My DNS setup:
+* repo.chris.com: 172.16.1.10 (RPKI Repository)
+* rfc8181.chris.com: 172.16.1.11 (Publication Server/CA)
 
-* Just follow [This](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-private-network-dns-server-on-ubuntu-18-04) for god sakes
+[This](https://www.digitalocean.com/community/tutorials/how-to-configure-bind-as-a-private-network-dns-server-on-ubuntu-18-04) guide will take you through the steps if needed.
 
 # Progress and review
 After trying many different options and configurations, I have been unable to figure out how to create a local RPKI repository, publisher and CA that works in my lab environment. At this point I am not sure how doable it is, as RPKI is meant to be a public service where the repository of all the authorized zones are stored by the regions internet registry, and is read by validators around the internet. There is not much support or documentation for hosting this kind of infrastructure and system yourself.
