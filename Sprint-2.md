@@ -1,4 +1,6 @@
 # Sprint 2
+### Deliverable Statement
+Implement the Resource Public Key Infrastructure to secure the BGP environment by validating legitimate routes from authorized routers. BGP routers would be able to legitimately claim their advertised prefixes, and any other routers that advertise these authorized routes would be marked invalid.
 ### Objectives:
 * Setup RPKI certificate authority using Krill
 * Setup RPKI validator/servers to relay RPKI data to routers
