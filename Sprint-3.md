@@ -39,3 +39,4 @@ Repeat for each network within the AS and each network the router is directly co
 
 
 # Progress and review
+I wanted to utilize the RPKI features built into Cisco IOS, however the routers and version I have access to do not have this. I would need a different router or different version of IOS, which would require a service agreement with Cisco.
