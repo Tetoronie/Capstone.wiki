@@ -7,4 +7,35 @@ Deploy and configure cisco routers into the GNS3 environment. Set up BGP on each
 * Demonstrate a simple BGP hijack
 * Connect Cisco Router to RPKI Validator
 # Documentation
+I used a cisco 7200 router version 15.2(4)M7
+## Connfiguring Interfaces
+```
+enable
+configure terminal
+interface Gigabitethernet 1/0
+ip address x.x.x.x 255.255.255.252
+no shutdown
+```
+This is repeated for each interface on the router, changing the interface number and IP each time
+
+## Configuring BGP
+**Add a neighboring zone/peer:**
+```
+enable
+configure terminal
+router bgp [AS Number]
+neighbor [Peer IP] remote-as [Neighbor ASN]
+```
+Repeat for each peer directly connected to the router
+
+**Advertising networks:**
+```
+enable
+configure terminal
+router bgp [AS Number]
+network [Network IP] mask [Subnet Mask]
+```
+Repeat for each network within the AS and each network the router is directly connected to.
+
+
 # Progress and review
