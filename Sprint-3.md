@@ -33,10 +33,13 @@ Repeat for each peer directly connected to the router
 enable
 configure terminal
 router bgp [AS Number]
-network [Network IP] mask [Subnet Mask]
+network [Network Address] mask [Subnet Mask]
 ```
 Repeat for each network within the AS and each network the router is directly connected to.
+
+## 
 
 
 # Progress and review
 I wanted to utilize the RPKI features built into Cisco IOS, however the routers and version I have access to do not have this. I would need a different router or different version of IOS, which would require a service agreement with Cisco.
+I also found that the Cisco routers would not actually advertise false BGP networks or commit them to their own BGP tables. The false routes I configured showed up in the configuration correctly but would not actually show up in the BGP tables, even after clearing BGP or restarting the routers.
