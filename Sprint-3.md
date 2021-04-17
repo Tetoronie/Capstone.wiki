@@ -37,9 +37,13 @@ network [Network Address] mask [Subnet Mask]
 ```
 Repeat for each network within the AS and each network the router is directly connected to.
 
-## 
-
+## False routes
+As with the VyOS routers, I manually configured false routes. This is done by using the same commands to advertise networks above, but inserting a network address that is not directly connected to the router that you wish to impact.
+However, the Cisco routers do not seem to advertise the false routes.
 
 # Progress and review
 I wanted to utilize the RPKI features built into Cisco IOS, however the routers and version I have access to do not have this. I would need a different router or different version of IOS, which would require a service agreement with Cisco.
-I also found that the Cisco routers would not actually advertise false BGP networks or commit them to their own BGP tables. The false routes I configured showed up in the configuration correctly but would not actually show up in the BGP tables, even after clearing BGP or restarting the routers.
+
+I also found that the Cisco routers would not actually advertise false BGP networks or commit them to their own BGP tables. The false routes I configured showed up in the configuration correctly but would not actually show up in the BGP tables, even after clearing BGP or restarting the routers. I am unsure if this is an intended feature of Ciscos routers or if further configuration will allow it to advertise false routes.
+
+Something I discovered is the ability to 'Set AS-Path'. This lets a router prepend a number of ASNs to BGP routes which can be used to influence traffic inbound or outbound. This could possibly used in conjunction with BGP hijacking to from a MiTM attack that forwards traffic to its true destination after  intercepting. I will investigate using this feature more.
