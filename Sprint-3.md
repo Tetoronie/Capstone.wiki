@@ -8,7 +8,7 @@ Deploy and configure cisco routers into the GNS3 environment. Set up BGP on each
 * Connect Cisco Router to RPKI Validator
 # Documentation
 I used a cisco 7200 router version 15.2(4)M7
-## Connfiguring Interfaces
+## Configuring Interfaces
 ```
 enable
 configure terminal
