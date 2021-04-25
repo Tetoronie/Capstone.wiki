@@ -53,7 +53,7 @@ ip nat pool [name] [Start IP] [End IP] netmask [255.255.255.252]
 # Start IP/End IP should be the outside public IP twice in this case, eg. 192.168.1.2
 
 access-list 1 permit [any]
-ip nat inside source list pool [name] overload
+ip nat inside source list 1 pool [name] overload
 ```
 
 ## False routes
