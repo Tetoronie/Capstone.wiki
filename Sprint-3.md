@@ -37,6 +37,25 @@ network [Network Address] mask [Subnet Mask]
 ```
 Repeat for each network within the AS and each network the router is directly connected to.
 
+## Configure NAT/PAT for LANs
+We need to configure NAT/PAT on the cisco routers to allow for the internal LAN hosts to properly reach out.
+
+```
+enable
+configure terminal
+interface fastethernet 0/0
+ip nat inside
+exit
+interface gigabitethernet 1/0
+ip nat outside
+exit
+ip nat pool [name] [Start IP] [End IP] netmask [255.255.255.252]
+# Start IP/End IP should be the outside public IP twice in this case, eg. 192.168.1.2
+
+access-list 1 permit [any]
+ip nat inside source list pool [name] overload
+```
+
 ## False routes
 As with the VyOS routers, I manually configured false routes. This is done by using the same commands to advertise networks above, but inserting a network address that is not directly connected to the router that you wish to impact.
 However, the Cisco routers do not seem to advertise the false routes.
