@@ -9,7 +9,7 @@ Deploy and configure cisco routers into the GNS3 environment. Set up BGP on each
 # Documentation
 I used a cisco 7200 router version 15.2(4)M7
 ## Configuring Interfaces
-```ruby
+```yaml
 enable
 configure terminal
 interface Gigabitethernet 1/0
@@ -20,7 +20,7 @@ This is repeated for each interface on the router, changing the interface number
 
 ## Configuring BGP
 **Add a neighboring zone/peer:**
-```ruby
+```yaml
 enable
 configure terminal
 router bgp [AS Number]
@@ -29,7 +29,7 @@ neighbor [Peer IP] remote-as [Neighbor ASN]
 Repeat for each peer directly connected to the router
 
 **Advertising networks:**
-```ruby
+```yaml
 enable
 configure terminal
 router bgp [AS Number]
@@ -40,7 +40,7 @@ Repeat for each network within the AS and each network the router is directly co
 ## Configure NAT/PAT for LANs
 We need to configure NAT/PAT on the cisco routers to allow for the internal LAN hosts to properly reach out.
 
-```ruby
+```yaml
 enable
 configure terminal
 interface fastethernet 0/0
