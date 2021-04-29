@@ -11,6 +11,7 @@
 
 ## Results
 **BGP Reset with old/duplicate SEQ & ACK**
+
 Causes an 'ACK Storm' of duplicate ACKs. Victim sends a notification message to end the session. Session is renegotiated shortly after.
 
 Cisco routers also generate larger SEQ & ACK numbers making it harder to guess and keep up with.
