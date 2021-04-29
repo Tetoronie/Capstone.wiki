@@ -17,3 +17,8 @@ I replaced all of my VyOS routers with Cisco Routers. I am using Cisco 7200 rout
 
 I tried creating a simple false BGP route on my attacking router, to divert or block traffic from going to the LAN, but it did not work in the way that it did with the VyOS routers. After adding the false route into the BGP configuration, saving and reloading BGP, the router would not actually advertise that route and put it into its BGP routing table. It seems that the router has someway of knowing that the route is false and not actually advertising it, although I am unsure of this and maybe I need to set some other configuration. I did try to create another interface that used an IP in the false route to trick the router into thinking it was on the network with no success.
 ## Week 12 - 15
+I used my BGP Reset crafted packet against the Cisco routers. As in Sprint 2, it did not work exactly as intended, but it did interrupt the TCP session, causing it to reset anyway. This happened more consistently than with the VyOS routers. 
+
+I returned back to the packet crafting. I spent some time trying to get an update packet to from correctly in Scapy with some success. The BGP module for Scapy has minimal documentation and its formatting can be convoluted or confusing at times.
+
+Scapy has a feature called Sessions in a newer version(2.4.5) than I used(2.4.4). This can be used to create sessions with Scapy and have it recieve and decode packets to be used for crafting responses and other packets. This would make it easier to keep up with the sequence and acknowledgement numbers. However, I was unable to get this version to work with my older version of kali and I was unable to get the most recent version of Kali working in GNS3.
