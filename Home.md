@@ -17,4 +17,3 @@ Welcome to the Capstone wiki!
   * [[Sprint 3]]
   * [[Sprint 4]]
   * [[Weekly Reflections]]
-* [[References]]
