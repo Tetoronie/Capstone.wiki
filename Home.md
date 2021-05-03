@@ -6,7 +6,7 @@ Welcome to the Capstone wiki!
 
 * [[BGP Hacking]]
   * [Outline](https://github.com/Tetoronie/Capstone/wiki/BGP-Outline)
-  * [Project 2](https://github.com/Tetoronie/Capstone/wiki/GNS3)
+  * [GNS3](https://github.com/Tetoronie/Capstone/wiki/GNS3)
   * [Abstract, Problem & Purpose](https://github.com/Tetoronie/Capstone/wiki/Abstract,-Problem-&-Purpose)
   * [[Background and History]]
   * [[Background, Significance, Constraints and Implications]]  
