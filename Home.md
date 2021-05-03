@@ -2,7 +2,7 @@ Welcome to the Capstone wiki!
 
 
 
-# Capstone Topic Ideas
+# Capstone Project
 
 * [[BGP Hacking]]
   * [Outline](https://github.com/Tetoronie/Capstone/wiki/BGP-Outline)
