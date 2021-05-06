@@ -10,7 +10,14 @@ The second main objective was to explore BGP security methods, mainly the Resour
 I explored both of these objectives on VyOS and Cisco 7200 routers. This was with the goal of comparing their built-in security for BGP and their differences in other aspects as well.
 
 ## Outcomes
+With access to a 'compromised' router, giving direct access to the BGP configuration, it is pretty simple to manipulate the BGP configuration to hijack BGP. With the VyOS routers, false routes would quickly be committed to the BGP routing table and would then begin propagating around the network, achieving the desired effect to disrupt the network. In the case of the Cisco 7200 routers, adding a false route would not be committed to the BGP tables and would not be advertised around the network, having no effect on the network.
 
+Using packet crafting to remotely hijack BGP was a lot more difficult. I created 2 packets in Python with Scapy, a BGP Notification message and a BGP Update message. The packets compiled correctly and were indistinguishable from a real packet on the wire. However, they were often blocked by various TCP errors, like duplicate Acknowledgement numbers or unseen segments. The biggest difficulty with this is keeping track of the SEQ and ACK numbers and properly incrementing them when sending crafted packets. In addition, without access to the network scanning, one would have to guess the port, SEQ and ACK numbers of the target, making the packet crafting method much harder.
+
+The Resource Public Key Infrastructure that I planned to setup ended up not working out. The RPKI is really designed to be a public thing and not privately hosted, much less virtually. There is little documentation to support setting it up in this way and after experimenting with for a while with no success, I moved on. 
+
+
+## Outline
 
 * [[BGP Hacking]]
   * [Outline](https://github.com/Tetoronie/Capstone/wiki/BGP-Outline)
